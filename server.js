@@ -201,4 +201,4 @@ app.use((e, req, res, next) => { // không lộ stack trace
   const big = e.code === 'LIMIT_FILE_SIZE'; if (!big) console.error(e.message);
   res.status(big ? 413 : e.status || 500).json({ e: big ? 'Ảnh vượt quá 5MB' : 'Lỗi máy chủ' });
 });
-app.listen(process.env.PORT || 3000, PROD ? '127.0.0.1' : '0.0.0.0', () => console.log('Chạy tại cổng', process.env.PORT || 3000));
+app.listen(process.env.PORT || 10000, PROD ? '0.0.0.0', () => console.log('Chạy tại cổng', process.env.PORT || 10000));
